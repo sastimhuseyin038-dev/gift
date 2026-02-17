@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sana Bir Mesaj Var</title>
+    <style>
+        :root {
+            --bg-color: #1a1a2e;
+            --envelope-color: #f8b1b1;
+            --envelope-dark: #f39c9c;
+            --paper-color: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .wrapper {
+            position: relative;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background: var(--envelope-color);
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            z-index: 2;
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 4;
+            border-top: 130px solid var(--envelope-dark);
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            transform-origin: top;
+            transition: transform 0.5s ease;
+        }
+
+        .letter {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            width: 280px;
+            height: 180px;
+            background: var(--paper-color);
+            padding: 15px;
+            box-sizing: border-box;
+            transition: transform 0.6s ease, height 0.6s ease;
+            z-index: 1;
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .letter-content {
+            color: #333;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        /* AÇILMA EYLEMİ: Tıklayınca veya Basılı Tutunca */
+        .wrapper:focus .letter,
+        .wrapper:active .letter {
+            transform: translateY(-180px); /* Kağıdı daha yukarı çıkardım */
+            height: 320px; /* Kağıdı metne göre uzattım */
+            z-index: 3;
+        }
+
+        .wrapper:focus .envelope::before,
+        .wrapper:active .envelope::before {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            top: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 30px;
+            background: #e91e63;
+            z-index: 5;
+            clip-path: path('M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z');
+            transition: opacity 0.3s;
+        }
+
+        .wrapper:focus .heart,
+        .wrapper:active .heart {
+            opacity: 0;
+        }
+
+        .hint {
+            position: absolute;
+            bottom: -40px;
+            width: 100%;
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+            font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper" tabindex="0">
+        <div class="envelope">
+            <div class="heart"></div>
+            <div class="letter">
+                <div class="letter-content">
+                    <b style="color:#c2185b; font-size: 14px; display:block; margin-bottom:8px;">Selamlar Kar Tanem,</b>
+                    Yeni bir yaşına girdin tebrik ederim. Tabii sen diyorsun "tabii büyüdükçe sorumluluklar artıyor vs." Büyümek istemiyorsun belki, hayat böyle ne yapacaksın ki; "zaman akıp gidiyor dur demek olmaz". <br><br>
+                    Yeni yaşın bir avantajı ya da bir güzelliği yok, yanındaki insanlar güzelleştirir bence. Mutlu bir hayatın olsun, güzel bir hayat yaşa, arkana dönüp baktığında pişman olma... <br><br>
+                    <b style="font-size: 14px;">Seviliyorsun, H.Ş</b>
+                </div>
+            </div>
+        </div>
+        <div class="hint">Açmak için tıklayın veya basılı tutun</div>
+    </div>
+
+</body>
+</html>
